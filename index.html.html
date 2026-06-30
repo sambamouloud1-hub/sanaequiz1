@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🌸 Sanae Compatibility Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+/* ====================================================
+   SANAE COMPATIBILITY TEST — Complete Single File
+   ==================================================== */
+
+/* ---------- Variables ---------- */
+:root {
+  --pink:       #FFD6E8;
+  --lavender:   #DCC6FF;
+  --cream:      #FFF9F2;
+  --purple:     #9B72F5;
+  --purple-dk:  #7B52D5;
+  --rose:       #E87FB0;
+  --dark:       #2D1B4E;
+  --mid:        #6B4F9A;
+  --text:       #4A3260;
+  --text-lt:    #9080B0;
+  --white:      #FFFFFF;
+  --r-xl:       28px;
+  --r-lg:       20px;
+  --r-md:       14px;
+  --shadow:     0 12px 50px rgba(155,114,245,0.22);
+  --shadow-lg:  0 24px 70px rgba(155,114,245,0.28);
+  --ease-back:  cubic-bezier(0.34,1.56,0.64,1);
+  --ease-out:   cubic-bezier(0.16,1,0.3,1);
+}
+
+/* ---------- Reset ---------- */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(145deg,#fff5fb 0%,#f3eaff 40%,#ffe8f4 70%,#eee6ff 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(155,114,245,0.35);border-radius:99px}
+
+/* ====================================================
+   AMBIENT PARTICLES
+   ==================================================== */
+#particles{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.particle{
+  position:absolute;
+  bottom:-60px;
+  font-size:clamp(1.1rem,2.5vw,2rem);
+  opacity:0;
+  animation:rise var(--d,14s) var(--delay,0s) linear infinite;
+  left:var(--l,50%);
+}
+@keyframes rise{
+  0%  {opacity:0;transform:translateY(0) rotate(0deg) scale(0.6)}
+  8%  {opacity:.3}
+  85% {opacity:.18}
+  100%{opacity:0;transform:translateY(-105vh) rotate(360deg) scale(1)}
+}
+
+/* ====================================================
+   SCREENS
+   ==================================================== */
+.screen{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:2rem 1.25rem 5.5rem;
+}
+.hidden{display:none!important}
+
+/* ====================================================
+   GLASS CARD
+   ==================================================== */
+.glass{
+  background:rgba(255,255,255,0.76);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1.5px solid rgba(255,255,255,0.9);
+  border-radius:var(--r-xl);
+  box-shadow:var(--shadow-lg);
+}
+
+/* ====================================================
+   HOMEPAGE
+   ==================================================== */
+#screenHome{
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 20%,rgba(255,214,232,0.55) 0%,transparent 60%),
+    radial-gradient(ellipse 70% 50% at 80% 80%,rgba(220,198,255,0.5) 0%,transparent 60%);
+}
+
+.hero-wrap{
+  text-align:center;
+  max-width:580px;
+  width:100%;
+  padding:3.5rem 2.5rem;
+  animation:fadeUp .9s var(--ease-out) both;
+}
+
+.logo-wrap{
+  position:relative;display:inline-block;margin-bottom:.5rem;
+  cursor:pointer;user-select:none;
+}
+.logo-emoji{
+  font-size:4.5rem;display:block;
+  transition:transform .25s var(--ease-back);
+  filter:drop-shadow(0 8px 24px rgba(232,127,176,.45));
+}
+.logo-wrap:hover .logo-emoji{transform:scale(1.18) rotate(-8deg)}
+.logo-ring{
+  position:absolute;inset:-12px;
+  border-radius:50%;
+  border:2.5px dashed rgba(155,114,245,.28);
+  animation:spin 12s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.hero-eyebrow{
+  display:inline-block;
+  font-size:.75rem;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--rose);
+  background:rgba(232,127,176,.12);
+  border:1px solid rgba(232,127,176,.25);
+  border-radius:99px;
+  padding:.3rem 1rem;
+  margin-bottom:1rem;
+}
+.hero-title{
+  font-size:clamp(2.1rem,7vw,3.6rem);font-weight:900;line-height:1.08;
+  margin-bottom:.8rem;
+  background:linear-gradient(135deg,var(--purple) 20%,var(--rose) 80%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:clamp(1rem,3vw,1.25rem);font-weight:600;
+  color:var(--mid);margin-bottom:.5rem;
+}
+.hero-desc{
+  font-size:.9rem;color:var(--text-lt);margin-bottom:2.25rem;line-height:1.7;
+}
+
+/* Orbit bubbles */
+.orbit-field{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.orb{
+  position:absolute;font-size:clamp(1.4rem,3.5vw,2.2rem);
+  animation:orbit var(--t,7s) ease-in-out infinite alternate;
+  opacity:.55;
+}
+.orb:nth-child(1){top:8%;left:5%;--t:6s}
+.orb:nth-child(2){top:14%;right:7%;--t:8s}
+.orb:nth-child(3){top:42%;left:2%;--t:5.5s}
+.orb:nth-child(4){top:55%;right:4%;--t:7.5s}
+.orb:nth-child(5){bottom:15%;left:8%;--t:9s}
+.orb:nth-child(6){bottom:12%;right:9%;--t:6.5s}
+.orb:nth-child(7){top:78%;left:25%;--t:5s}
+.orb:nth-child(8){top:25%;right:18%;--t:10s}
+@keyframes orbit{
+  from{transform:translateY(0) rotate(-10deg)}
+  to  {transform:translateY(-22px) rotate(10deg)}
+}
+
+/* ====================================================
+   BUTTONS
+   ==================================================== */
+.btn-start{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:linear-gradient(135deg,var(--purple),var(--rose));
+  color:#fff;font-family:'Poppins',sans-serif;
+  font-size:1.1rem;font-weight:800;
+  padding:1.05rem 2.8rem;
+  border:none;border-radius:99px;cursor:pointer;
+  box-shadow:0 10px 36px rgba(155,114,245,.45);
+  transition:transform .3s var(--ease-back),box-shadow .3s;
+  position:relative;overflow:hidden;
+  animation:pulse 2.4s ease-in-out infinite;
+}
+.btn-start:hover{transform:translateY(-4px) scale(1.05);box-shadow:0 18px 50px rgba(155,114,245,.55)}
+.btn-start:active{transform:scale(.96)}
+.btn-start::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.18),transparent);
+  border-radius:inherit;
+}
+.btn-start .spark{animation:spin 2.5s linear infinite;display:inline-block}
+
+@keyframes pulse{
+  0%,100%{box-shadow:0 10px 36px rgba(155,114,245,.45)}
+  50%     {box-shadow:0 10px 56px rgba(155,114,245,.75)}
+}
+
+.btn-ghost{
+  background:rgba(155,114,245,.1);color:var(--purple);
+  font-family:'Poppins',sans-serif;font-size:.92rem;font-weight:700;
+  padding:.65rem 1.8rem;
+  border:2px solid rgba(155,114,245,.3);border-radius:99px;
+  cursor:pointer;transition:all .25s ease;margin-top:1.25rem;
+}
+.btn-ghost:hover{background:var(--purple);color:#fff;border-color:var(--purple)}
+
+/* ====================================================
+   PROGRESS
+   ==================================================== */
+.progress-zone{
+  width:100%;max-width:620px;margin-bottom:1.4rem;
+  animation:fadeUp .5s var(--ease-out) both;
+}
+.prog-labels{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.78rem;font-weight:700;color:var(--mid);margin-bottom:.45rem;
+}
+.prog-track{
+  height:11px;background:rgba(255,255,255,.6);border-radius:99px;
+  overflow:hidden;border:1.5px solid rgba(255,255,255,.85);
+}
+.prog-fill{
+  height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--purple),var(--rose));
+  width:0%;transition:width .7s var(--ease-back);
+}
+
+/* ====================================================
+   QUIZ CARD
+   ==================================================== */
+.quiz-card{
+  width:100%;max-width:620px;
+  padding:2.5rem 2.25rem;
+  text-align:center;
+}
+.q-emoji{
+  font-size:3.2rem;margin-bottom:.65rem;display:block;
+  animation:popIn .55s var(--ease-back) both;
+}
+.q-title{
+  font-size:clamp(1.25rem,4vw,1.65rem);font-weight:900;
+  color:var(--dark);margin-bottom:.35rem;line-height:1.25;
+}
+.q-hint{
+  font-size:.82rem;color:var(--text-lt);font-style:italic;margin-bottom:1.6rem;
+}
+
+/* Options */
+.opts{display:grid;gap:.7rem;grid-template-columns:1fr 1fr}
+.opts.col1{grid-template-columns:1fr}
+
+.opt{
+  background:rgba(255,255,255,.82);
+  border:2px solid rgba(155,114,245,.18);
+  border-radius:var(--r-lg);
+  padding:.95rem .75rem;
+  font-family:'Poppins',sans-serif;font-size:.93rem;font-weight:600;
+  color:var(--text);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:.3rem;
+  text-align:center;
+  transition:all .3s var(--ease-back);
+  animation:optIn .4s var(--ease-back) both;
+  animation-delay:var(--di,0s);
+}
+.opt-icon{font-size:1.85rem;display:block;line-height:1}
+.opt:hover{
+  background:linear-gradient(135deg,rgba(155,114,245,.13),rgba(232,127,176,.1));
+  border-color:var(--purple);
+  transform:translateY(-4px) scale(1.04);
+  box-shadow:0 8px 26px rgba(155,114,245,.22);
+  color:var(--dark);
+}
+.opt.chosen{
+  background:linear-gradient(135deg,var(--purple),var(--rose));
+  color:#fff;border-color:transparent;
+  transform:scale(1.06);
+  box-shadow:0 10px 30px rgba(155,114,245,.45);
+}
+
+/* ====================================================
+   INTERSTITIAL FUNNY MESSAGE
+   ==================================================== */
+.funny-veil{
+  position:fixed;inset:0;z-index:200;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(220,198,255,.38);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  animation:fadeIn .3s ease;
+}
+.funny-card{
+  max-width:380px;width:90%;
+  padding:2.25rem 2rem;text-align:center;
+  animation:popIn .55s var(--ease-back) both;
+}
+.funny-ico{font-size:2.5rem;margin-bottom:.6rem;display:block}
+.funny-card p{font-size:1.15rem;font-weight:800;color:var(--dark);line-height:1.5}
+
+/* ====================================================
+   RESULT
+   ==================================================== */
+.result-card{
+  max-width:580px;width:100%;
+  padding:2.75rem 2.25rem;text-align:center;
+}
+.result-emoji-row{
+  font-size:2.1rem;letter-spacing:.35rem;margin-bottom:.8rem;
+  animation:popIn .6s var(--ease-back) both;
+}
+.result-title{
+  font-size:clamp(1.7rem,5.5vw,2.6rem);font-weight:900;
+  background:linear-gradient(135deg,var(--purple),var(--rose));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:.35rem;line-height:1.15;
+}
+.result-sub{
+  font-size:.85rem;color:var(--text-lt);margin-bottom:1.8rem;
+}
+
+/* Score ring */
+.score-wrap{
+  position:relative;width:175px;height:175px;
+  margin:0 auto 1.6rem;
+}
+.score-svg{
+  width:100%;height:100%;
+  transform:rotate(-90deg);
+}
+.ring-bg{
+  fill:none;stroke:rgba(155,114,245,.12);stroke-width:11;
+}
+.ring-arc{
+  fill:none;stroke:url(#grad);stroke-width:11;stroke-linecap:round;
+  stroke-dasharray:314;stroke-dashoffset:314;
+  transition:stroke-dashoffset 2.2s var(--ease-out);
+}
+.score-inner{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.score-num{
+  font-size:2.6rem;font-weight:900;line-height:1;
+  background:linear-gradient(135deg,var(--purple),var(--rose));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.score-lbl{
+  font-size:.68rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--text-lt);
+}
+
+.result-quote{
+  font-size:.95rem;color:var(--mid);line-height:1.75;
+  margin-bottom:1.1rem;
+}
+.vibe-tag{
+  display:inline-block;
+  background:linear-gradient(135deg,rgba(155,114,245,.1),rgba(232,127,176,.1));
+  border:2px solid rgba(155,114,245,.28);
+  border-radius:99px;padding:.6rem 1.6rem;
+  font-size:.92rem;font-weight:800;color:var(--purple);
+  margin-bottom:1.8rem;
+  animation:popIn .8s 1.6s var(--ease-back) both;
+}
+
+/* Divider */
+.divider{height:1.5px;background:rgba(155,114,245,.12);margin:0 0 1.6rem}
+
+/* Final question */
+.final-eyebrow{
+  font-size:.72rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--text-lt);margin-bottom:.4rem;
+}
+.final-q{
+  font-size:clamp(1.1rem,3.5vw,1.45rem);font-weight:900;
+  color:var(--dark);margin-bottom:1.25rem;
+}
+.final-opts{
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;
+  margin-bottom:1rem;
+}
+.btn-final{
+  background:rgba(255,255,255,.85);
+  border:2px solid rgba(155,114,245,.22);border-radius:99px;
+  padding:.7rem 1.4rem;
+  font-family:'Poppins',sans-serif;font-size:.88rem;font-weight:700;
+  color:var(--text);cursor:pointer;
+  transition:all .3s var(--ease-back);
+}
+.btn-final:hover{
+  background:linear-gradient(135deg,var(--purple),var(--rose));
+  color:#fff;border-color:transparent;
+  transform:translateY(-2px) scale(1.06);
+}
+.final-reply{
+  background:linear-gradient(135deg,rgba(155,114,245,.1),rgba(232,127,176,.08));
+  border:1.5px solid rgba(155,114,245,.2);border-radius:var(--r-lg);
+  padding:1rem 1.25rem;
+  font-size:1rem;font-weight:800;color:var(--dark);
+  margin-top:.5rem;
+  animation:popIn .5s var(--ease-back) both;
+}
+
+/* ====================================================
+   EASTER EGG OVERLAYS
+   ==================================================== */
+.overlay{
+  position:fixed;inset:0;z-index:400;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(155,114,245,.25);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  animation:fadeIn .4s ease;
+}
+.overlay-card{
+  max-width:400px;width:92%;padding:2.75rem 2rem;text-align:center;
+  animation:popIn .6s var(--ease-back) both;
+}
+.overlay-ico{font-size:3.5rem;margin-bottom:.75rem;display:block;
+  animation:bounce .7s var(--ease-back) both}
+.overlay-card h3{font-size:1.35rem;font-weight:900;color:var(--dark);margin-bottom:.5rem}
+.overlay-card p{font-size:.9rem;color:var(--mid);line-height:1.6;margin-bottom:1.2rem}
+
+/* ====================================================
+   SOUND BUTTON
+   ==================================================== */
+#soundBtn{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:300;
+  width:50px;height:50px;border-radius:50%;
+  background:rgba(255,255,255,.8);backdrop-filter:blur(12px);
+  border:2px solid rgba(155,114,245,.28);
+  font-size:1.3rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .25s ease;box-shadow:0 4px 20px rgba(155,114,245,.18);
+}
+#soundBtn:hover{background:var(--purple);transform:scale(1.12)}
+
+/* ====================================================
+   FOOTER
+   ==================================================== */
+footer{
+  position:fixed;bottom:0;left:0;right:0;
+  text-align:center;padding:.55rem 1rem;
+  font-size:.72rem;color:var(--text-lt);
+  background:rgba(255,255,255,.6);backdrop-filter:blur(14px);
+  border-top:1px solid rgba(255,255,255,.75);z-index:10;
+}
+
+/* ====================================================
+   FLOATING HEARTS (double-tap easter egg)
+   ==================================================== */
+.float-heart{
+  position:fixed;pointer-events:none;z-index:500;
+  font-size:1.6rem;
+  animation:heartUp 1.9s ease-out forwards;
+}
+@keyframes heartUp{
+  0%  {opacity:1;transform:translateY(0) scale(.5)}
+  100%{opacity:0;transform:translateY(-160px) scale(1.5) rotate(25deg)}
+}
+
+/* ====================================================
+   CONFETTI CANVAS
+   ==================================================== */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:999}
+
+/* ====================================================
+   KEYFRAMES
+   ==================================================== */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(32px)}
+  to  {opacity:1;transform:translateY(0)}
+}
+@keyframes fadeIn{
+  from{opacity:0}to{opacity:1}
+}
+@keyframes popIn{
+  from{opacity:0;transform:scale(.75)}
+  to  {opacity:1;transform:scale(1)}
+}
+@keyframes optIn{
+  from{opacity:0;transform:translateY(14px)}
+  to  {opacity:1;transform:translateY(0)}
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  40%    {transform:translateY(-14px)}
+  70%    {transform:translateY(-6px)}
+}
+@keyframes cardSwap{
+  from{opacity:0;transform:scale(.9) translateY(16px)}
+  to  {opacity:1;transform:scale(1) translateY(0)}
+}
+
+/* ====================================================
+   RESPONSIVE
+   ==================================================== */
+@media(max-width:520px){
+  .hero-wrap{padding:2.25rem 1.25rem}
+  .quiz-card{padding:1.75rem 1.1rem}
+  .result-card{padding:2rem 1.25rem}
+  .opts{grid-template-columns:1fr}
+  .final-opts{flex-direction:column;align-items:stretch}
+  .btn-final{text-align:center}
+  .score-wrap{width:148px;height:148px}
+  .score-num{font-size:2.1rem}
+}
+@media(max-width:380px){
+  .hero-title{font-size:1.85rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Ambient Particles ── -->
+<div id="particles" aria-hidden="true"></div>
+
+<!-- ── Sound Toggle ── -->
+<button id="soundBtn" aria-label="Toggle sound">🔊</button>
+
+<!-- ════════════════════════════════════════
+     SCREEN 1 — HOME
+     ════════════════════════════════════════ -->
+<section class="screen" id="screenHome">
+
+  <!-- Orbit decorations -->
+  <div class="orbit-field" aria-hidden="true">
+    <span class="orb">🌸</span>
+    <span class="orb">💜</span>
+    <span class="orb">⭐</span>
+    <span class="orb">✨</span>
+    <span class="orb">💫</span>
+    <span class="orb">🌷</span>
+    <span class="orb">🎀</span>
+    <span class="orb">💕</span>
+  </div>
+
+  <div class="hero-wrap glass">
+    <!-- Logo -->
+    <div class="logo-wrap" id="logoWrap" title="Click me 5× …">
+      <span class="logo-emoji" id="logoEmoji">🌸</span>
+      <div class="logo-ring"></div>
+    </div>
+
+    <span class="hero-eyebrow">✨ Totally Scientific™</span>
+    <h1 class="hero-title">Welcome, Sanae! 🌸</h1>
+    <p class="hero-sub">"This is a totally scientific compatibility test… probably."</p>
+    <p class="hero-desc">
+      10 questions. Mysterious algorithms. Zero peer review.<br/>
+      Your results are already determined. Probably. 🧪
+    </p>
+
+    <button class="btn-start" id="startBtn">
+      Start the Adventure <span class="spark">✨</span>
+    </button>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SCREEN 2 — QUIZ
+     ════════════════════════════════════════ -->
+<section class="screen hidden" id="screenQuiz">
+
+  <!-- Progress -->
+  <div class="progress-zone">
+    <div class="prog-labels">
+      <span id="progLabel">Question 1 of 10</span>
+      <span id="progPct">0%</span>
+    </div>
+    <div class="prog-track">
+      <div class="prog-fill" id="progFill"></div>
+    </div>
+  </div>
+
+  <!-- Question card -->
+  <div class="quiz-card glass" id="quizCard">
+    <span class="q-emoji" id="qEmoji">🍕</span>
+    <h2 class="q-title" id="qTitle">Loading…</h2>
+    <p class="q-hint" id="qHint"></p>
+    <div class="opts" id="opts"></div>
+  </div>
+
+  <!-- Interstitial overlay -->
+  <div class="funny-veil hidden" id="funnyVeil">
+    <div class="funny-card glass">
+      <span class="funny-ico" id="funnyIco">🤖</span>
+      <p id="funnyTxt"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     SCREEN 3 — RESULT
+     ════════════════════════════════════════ -->
+<section class="screen hidden" id="screenResult">
+  <div class="result-card glass">
+
+    <div class="result-emoji-row">🎉 ✨ 💜</div>
+    <h2 class="result-title">Congratulations, Sanae!</h2>
+    <p class="result-sub">The highly qualified algorithm has spoken.</p>
+
+    <!-- Animated ring -->
+    <div class="score-wrap">
+      <!-- SVG gradient lives here -->
+      <svg class="score-svg" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%"   stop-color="#9B72F5"/>
+            <stop offset="100%" stop-color="#E87FB0"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="50" class="ring-bg"/>
+        <circle cx="60" cy="60" r="50" class="ring-arc" id="ringArc"/>
+      </svg>
+      <div class="score-inner">
+        <span class="score-num" id="scoreNum">0%</span>
+        <span class="score-lbl">Compatibility</span>
+      </div>
+    </div>
+
+    <p class="result-quote">
+      "This result has absolutely no scientific value…<br/>
+      but it looks pretty good. 😄"
+    </p>
+
+    <div class="vibe-tag">🎊 You officially passed the vibe check. 🎊</div>
+
+    <div class="divider"></div>
+
+    <!-- Final question -->
+    <p class="final-eyebrow">One last question, Sanae…</p>
+    <p class="final-q">So… are we compatible? 💜</p>
+    <div class="final-opts">
+      <button class="btn-final" data-r="yes">😊 Yes</button>
+      <button class="btn-final" data-r="maybe">🤔 Maybe</button>
+      <button class="btn-final" data-r="quiz">😂 Let's do another quiz first</button>
+    </div>
+    <div class="final-reply hidden" id="finalReply"></div>
+
+    <button class="btn-ghost" id="restartBtn">🔄 Try Again</button>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════
+     EASTER EGG OVERLAYS
+     ════════════════════════════════════════ -->
+
+<!-- Konami secret -->
+<div class="overlay hidden" id="konamiOverlay">
+  <div class="overlay-card glass">
+    <span class="overlay-ico">🕹️</span>
+    <h3>Secret level unlocked, Sanae!</h3>
+    <p>↑↑↓↓←→←→ B A — you're a legend of the old internet. 😎</p>
+    <button class="btn-ghost" id="closeKonami">Got it! 🙌</button>
+  </div>
+</div>
+
+<!-- Idle overlay -->
+<div class="overlay hidden" id="idleOverlay">
+  <div class="overlay-card glass">
+    <span class="overlay-ico">😴</span>
+    <h3>Still here, Sanae? 😄</h3>
+    <p>Your screen is getting lonely. Shall we continue the adventure?</p>
+    <button class="btn-ghost" id="closeIdle">I'm back! 👋</button>
+  </div>
+</div>
+
+<!-- Confetti canvas -->
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- Footer -->
+<footer>Made with curiosity, creativity, and a few questionable algorithms. 💜</footer>
+
+<!-- ════════════════════════════════════════
+     JAVASCRIPT
+     ════════════════════════════════════════ -->
+<script>
+'use strict';
+
+/* ─────────────────────────────────────────
+   DATA
+───────────────────────────────────────── */
+const QUESTIONS = [
+  {
+    emoji:'🍕',
+    text:'Pizza or Burgers?',
+    hint:'Choose wisely, Sanae. This reveals everything about you.',
+    opts:[
+      {icon:'🍕',label:'Pizza, always'},
+      {icon:'🍔',label:'Burgers FTW'},
+      {icon:'🤷',label:'Why not both?'},
+      {icon:'🥗',label:'Salad (really?)'},
+    ]
+  },
+  {
+    emoji:'🐾',
+    text:'Cats or Dogs?',
+    hint:'No wrong answer… but there is definitely a right one.',
+    opts:[
+      {icon:'🐱',label:'Cat person'},
+      {icon:'🐶',label:'Dog person'},
+      {icon:'🐇',label:'Bunny parent'},
+      {icon:'🦜',label:'Exotic vibes'},
+    ]
+  },
+  {
+    emoji:'🌊',
+    text:'Beach or Mountains?',
+    hint:'Where does your soul actually live, Sanae?',
+    opts:[
+      {icon:'🌊',label:'Beach please'},
+      {icon:'⛰️',label:'Mountain air'},
+      {icon:'🏙️',label:'City lights'},
+      {icon:'🌲',label:'Forest retreat'},
+    ]
+  },
+  {
+    emoji:'⏰',
+    text:'Morning person or Night Owl?',
+    hint:'The algorithm will know if you\'re lying.',
+    opts:[
+      {icon:'🌞',label:'Morning! ☀️'},
+      {icon:'🌙',label:'Night owl 🦉'},
+      {icon:'😴',label:'Permanent nap'},
+      {icon:'☕',label:'Only after coffee'},
+    ]
+  },
+  {
+    emoji:'👅',
+    text:'Sweet or Spicy?',
+    hint:'Describe your personality in one flavor.',
+    opts:[
+      {icon:'🍰',label:'Sweet all day'},
+      {icon:'🌶️',label:'Extra spicy 🔥'},
+      {icon:'🧂',label:'Salty 😏'},
+      {icon:'🍋',label:'Delightfully sour'},
+    ]
+  },
+  {
+    emoji:'🦸',
+    text:'If you had a superpower, what would it be?',
+    hint:'The right answer will be revealed at the very end. Probably.',
+    wide:true,
+    opts:[
+      {icon:'🕊️',label:'Fly absolutely anywhere'},
+      {icon:'⏳',label:'Control time itself'},
+      {icon:'🧠',label:'Read any mind'},
+      {icon:'🫥',label:'Go invisible'},
+    ]
+  },
+  {
+    emoji:'✈️',
+    text:'Pick your dream vacation!',
+    hint:'One ticket, one direction. Where does Sanae go?',
+    opts:[
+      {icon:'🇯🇵',label:'Japan'},
+      {icon:'🇮🇹',label:'Italy'},
+      {icon:'🇲🇦',label:'Morocco'},
+      {icon:'🇮🇸',label:'Iceland'},
+    ]
+  },
+  {
+    emoji:'🌴',
+    text:'Ideal weekend activity?',
+    hint:'Saturday morning, zero obligations. What does Sanae do?',
+    opts:[
+      {icon:'📚',label:'Read & chill'},
+      {icon:'🎮',label:'Gaming session'},
+      {icon:'🥾',label:'Explore outside'},
+      {icon:'🎨',label:'Create something'},
+    ]
+  },
+  {
+    emoji:'🍱',
+    text:'Ultimate comfort food?',
+    hint:'The one thing that fixes an absolutely terrible day.',
+    opts:[
+      {icon:'🍜',label:'Noodles / pasta'},
+      {icon:'🍫',label:'Pure chocolate'},
+      {icon:'🍦',label:'Ice cream mountain'},
+      {icon:'🥐',label:'Fresh pastries'},
+    ]
+  },
+  {
+    emoji:'🎭',
+    text:'Pick your mood today!',
+    hint:'How is Sanae actually feeling right now? 100% honest.',
+    opts:[
+      {icon:'✨',label:'Sparkling ✨'},
+      {icon:'😌',label:'Peaceful 😌'},
+      {icon:'🔥',label:'On fire 🔥'},
+      {icon:'🌙',label:'Dreamy 🌙'},
+    ]
+  },
+];
+
+const FUNNY = [
+  {ico:'🤔',txt:'Interesting… very interesting, Sanae.'},
+  {ico:'⚙️',txt:'The compatibility calculator is now running at full power…'},
+  {ico:'😂',txt:'Excellent choice, Sanae. Our AI approves… probably.'},
+  {ico:'💅',txt:'You\'re making this look way too easy.'},
+  {ico:'🤖',txt:'Our highly questionable AI is genuinely impressed.'},
+  {ico:'🔬',txt:'Running deep analysis… (this is not real science)'},
+  {ico:'💜',txt:'The universe is quietly taking notes on you, Sanae.'},
+  {ico:'🌸',txt:'That answer was statistically adorable.'},
+  {ico:'📊',txt:'Feeding your wisdom into the algorithm…'},
+  {ico:'🎯',txt:'Precisely the answer we expected. Somehow.'},
+];
+
+const FINAL_RESP = {
+  yes:  '😄 I knew you\'d click that! It was written in the algorithm.',
+  maybe:'💜 I\'ll take that as a "maybe yes." Solid progress!',
+  quiz: '😂 Fair enough… Version 2.0 drops very soon.',
+};
+
+/* ─────────────────────────────────────────
+   STATE
+───────────────────────────────────────── */
+let curQ          = 0;
+let soundOn       = true;
+let logoPresses   = 0;
+let konamiStep    = 0;
+let lastTap       = 0;
+let idleTimer     = null;
+let confParticles = [];
+let confRAF       = null;
+let confActive    = false;
+
+const KONAMI_SEQ = [38,38,40,40,37,39,37,39,66,65];
+
+/* ─────────────────────────────────────────
+   DOM REFS
+───────────────────────────────────────── */
+const $ = id => document.getElementById(id);
+const screenHome   = $('screenHome');
+const screenQuiz   = $('screenQuiz');
+const screenResult = $('screenResult');
+const startBtn     = $('startBtn');
+const restartBtn   = $('restartBtn');
+const progFill     = $('progFill');
+const progLabel    = $('progLabel');
+const progPct      = $('progPct');
+const quizCard     = $('quizCard');
+const qEmoji       = $('qEmoji');
+const qTitle       = $('qTitle');
+const qHint        = $('qHint');
+const opts         = $('opts');
+const funnyVeil    = $('funnyVeil');
+const funnyIco     = $('funnyIco');
+const funnyTxt     = $('funnyTxt');
+const scoreNum     = $('scoreNum');
+const ringArc      = $('ringArc');
+const finalReply   = $('finalReply');
+const finalBtns    = document.querySelectorAll('.btn-final');
+const soundBtn     = $('soundBtn');
+const logoWrap     = $('logoWrap');
+const konamiOvl    = $('konamiOverlay');
+const idleOvl      = $('idleOverlay');
+const confCanvas   = $('confetti');
+const confCtx      = confCanvas.getContext('2d');
+
+/* ─────────────────────────────────────────
+   SOUND  (Web Audio API — tiny UI tones)
+───────────────────────────────────────── */
+let audioCtx = null;
+function getACtx(){
+  if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+  return audioCtx;
+}
+function playSound(type){
+  if(!soundOn) return;
+  try{
+    const ctx = getACtx();
+    if(type==='click'){
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.setValueAtTime(700,ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(350,ctx.currentTime+.08);
+      g.gain.setValueAtTime(.07,ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.09);
+      o.start(); o.stop(ctx.currentTime+.09);
+    } else if(type==='pop'){
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.type='sine';
+      o.connect(g); g.connect(ctx.destination);
+      o.frequency.setValueAtTime(1000,ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(200,ctx.currentTime+.13);
+      g.gain.setValueAtTime(.06,ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.13);
+      o.start(); o.stop(ctx.currentTime+.14);
+    } else if(type==='win'){
+      [523,659,784,1047].forEach((f,i)=>{
+        const o=ctx.createOscillator(), g=ctx.createGain();
+        o.connect(g); g.connect(ctx.destination);
+        const t=ctx.currentTime+i*.1;
+        o.frequency.setValueAtTime(f,t);
+        g.gain.setValueAtTime(.055,t);
+        g.gain.exponentialRampToValueAtTime(.001,t+.18);
+        o.start(t); o.stop(t+.19);
+      });
+    }
+  } catch(_){}
+}
+
+/* ─────────────────────────────────────────
+   AMBIENT PARTICLES
+───────────────────────────────────────── */
+const EMOJIS = ['🌸','💜','⭐','✨','💫','🌷','🎀','💕','🌟','🫧'];
+function spawnParticles(){
+  const wrap = $('particles');
+  wrap.innerHTML='';
+  for(let i=0;i<22;i++){
+    const s=document.createElement('span');
+    s.className='particle';
+    s.textContent=EMOJIS[Math.floor(Math.random()*EMOJIS.length)];
+    s.style.setProperty('--l', Math.random()*100+'%');
+    s.style.setProperty('--d', (9+Math.random()*10)+'s');
+    s.style.setProperty('--delay', (Math.random()*14)+'s');
+    wrap.appendChild(s);
+  }
+}
+
+/* ─────────────────────────────────────────
+   SCREEN TRANSITIONS
+───────────────────────────────────────── */
+function showScreen(el){
+  [screenHome,screenQuiz,screenResult].forEach(s=>s.classList.add('hidden'));
+  el.classList.remove('hidden');
+}
+
+/* ─────────────────────────────────────────
+   QUIZ RENDERING
+───────────────────────────────────────── */
+function renderQ(idx){
+  const q = QUESTIONS[idx];
+
+  // Re-trigger card animation
+  quizCard.style.animation='none';
+  quizCard.offsetHeight;
+  quizCard.style.animation='cardSwap .5s var(--ease-back) both';
+
+  qEmoji.textContent = q.emoji;
+  qTitle.textContent = q.text;
+  qHint.textContent  = q.hint || '';
+
+  opts.innerHTML='';
+  opts.className = 'opts' + (q.wide ? ' col1' : '');
+
+  q.opts.forEach((o,i)=>{
+    const btn = document.createElement('button');
+    btn.className='opt';
+    btn.setAttribute('aria-label', o.label);
+    btn.style.setProperty('--di', (i*.08)+'s');
+    btn.innerHTML=`<span class="opt-icon">${o.icon}</span><span>${o.label}</span>`;
+    btn.addEventListener('click',()=>pickAnswer(btn));
+    opts.appendChild(btn);
+  });
+
+  updateProgress(idx);
+}
+
+function updateProgress(idx){
+  const pct = Math.round((idx/QUESTIONS.length)*100);
+  progFill.style.width = pct+'%';
+  progLabel.textContent = `Question ${idx+1} of ${QUESTIONS.length}`;
+  progPct.textContent   = pct+'%';
+}
+
+function pickAnswer(btn){
+  playSound('pop');
+  document.querySelectorAll('.opt').forEach(b=>b.classList.remove('chosen'));
+  btn.classList.add('chosen');
+
+  setTimeout(()=>{
+    if(curQ < QUESTIONS.length-1){
+      showFunny(()=>{ curQ++; renderQ(curQ); });
+    } else {
+      showFunny(()=>showResult());
+    }
+  }, 420);
+}
+
+/* ─────────────────────────────────────────
+   FUNNY INTERSTITIAL
+───────────────────────────────────────── */
+function showFunny(cb){
+  const f = FUNNY[Math.floor(Math.random()*FUNNY.length)];
+  funnyIco.textContent = f.ico;
+  funnyTxt.textContent = f.txt;
+  funnyVeil.classList.remove('hidden');
+  setTimeout(()=>{ funnyVeil.classList.add('hidden'); cb(); }, 1600);
+}
+
+/* ─────────────────────────────────────────
+   RESULT
+───────────────────────────────────────── */
+function showResult(){
+  showScreen(screenResult);
+  playSound('win');
+  launchConfetti();
+
+  const score = Math.floor(Math.random()*7)+94; // 94–100
+
+  // Ring fill (circumference ≈ 314 for r=50)
+  setTimeout(()=>{
+    ringArc.style.strokeDashoffset = 314 - (score/100)*314;
+  }, 350);
+
+  // Count-up
+  const start = performance.now();
+  const dur   = 2100;
+  (function tick(now){
+    const p = Math.min((now-start)/dur,1);
+    const e = 1 - Math.pow(1-p, 3); // ease-out cubic
+    scoreNum.textContent = Math.round(e*score)+'%';
+    if(p<1) requestAnimationFrame(tick);
+  })(performance.now());
+}
+
+/* ─────────────────────────────────────────
+   CONFETTI
+───────────────────────────────────────── */
+const CONF_COLORS = [
+  '#FFD6E8','#DCC6FF','#9B72F5','#E87FB0',
+  '#FFD700','#FF6B9D','#6BFFB8','#63B3ED','#FFA500'
+];
+function resizeConf(){
+  confCanvas.width  = innerWidth;
+  confCanvas.height = innerHeight;
+}
+function newPiece(){
+  return {
+    x:Math.random()*confCanvas.width, y:-12,
+    w:Math.random()*12+5, h:Math.random()*6+3,
+    color:CONF_COLORS[Math.floor(Math.random()*CONF_COLORS.length)],
+    rot:Math.random()*Math.PI*2,
+    vy:Math.random()*3.5+2,
+    vx:(Math.random()-.5)*1.8,
+    spin:(Math.random()-.5)*.18,
+    opacity:1,
+  };
+}
+function launchConfetti(){
+  if(confActive) return;
+  confActive=true;
+  resizeConf();
+  confParticles = Array.from({length:120},newPiece);
+  let waves=0;
+  const waveInt = setInterval(()=>{
+    for(let i=0;i<12;i++) confParticles.push(newPiece());
+    if(++waves>=18) clearInterval(waveInt);
+  },110);
+
+  function draw(){
+    confCtx.clearRect(0,0,confCanvas.width,confCanvas.height);
+    confParticles.forEach(p=>{
+      confCtx.save();
+      confCtx.globalAlpha = p.opacity;
+      confCtx.translate(p.x,p.y);
+      confCtx.rotate(p.rot);
+      confCtx.fillStyle = p.color;
+      confCtx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      confCtx.restore();
+      p.x   += p.vx;
+      p.y   += p.vy;
+      p.rot += p.spin;
+      if(p.y > confCanvas.height*.78) p.opacity -= .018;
+    });
+    confParticles = confParticles.filter(p=>p.opacity>0);
+    if(confParticles.length){
+      confRAF = requestAnimationFrame(draw);
+    } else {
+      confActive=false;
+      confCtx.clearRect(0,0,confCanvas.width,confCanvas.height);
+    }
+  }
+  confRAF = requestAnimationFrame(draw);
+}
+
+/* ─────────────────────────────────────────
+   IDLE DETECTION
+───────────────────────────────────────── */
+function resetIdle(){
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(()=>{
+    if(!idleOvl.classList.contains('hidden')) return;
+    idleOvl.classList.remove('hidden');
+  }, 30000);
+}
+
+/* ─────────────────────────────────────────
+   EASTER EGGS
+───────────────────────────────────────── */
+
+// a) Logo 5× → confetti
+logoWrap.addEventListener('click',()=>{
+  playSound('pop');
+  const e = $('logoEmoji');
+  e.style.transform='scale(1.4) rotate(-15deg)';
+  setTimeout(()=>e.style.transform='',300);
+  if(++logoPresses>=5){ logoPresses=0; launchConfetti(); }
+});
+
+// b) Konami Code
+document.addEventListener('keydown', e=>{
+  resetIdle();
+  if(e.keyCode===KONAMI_SEQ[konamiStep]){
+    if(++konamiStep===KONAMI_SEQ.length){
+      konamiStep=0;
+      konamiOvl.classList.remove('hidden');
+      launchConfetti();
+      playSound('win');
+    }
+  } else { konamiStep=0; }
+});
+$('closeKonami').addEventListener('click',()=>konamiOvl.classList.add('hidden'));
+
+// c) Double-tap → floating hearts
+document.body.addEventListener('click', e=>{
+  resetIdle();
+  const now = Date.now();
+  if(now-lastTap<310){
+    spawnHearts(e.clientX,e.clientY);
+    lastTap=0;
+  } else { lastTap=now; }
+});
+function spawnHearts(x,y){
+  const H=['💜','🌸','💕','✨','💫','🌟'];
+  for(let i=0;i<6;i++){
+    const el=document.createElement('span');
+    el.className='float-heart';
+    el.textContent=H[Math.floor(Math.random()*H.length)];
+    el.style.left=(x+(Math.random()-.5)*70)+'px';
+    el.style.top =(y+(Math.random()-.5)*50)+'px';
+    document.body.appendChild(el);
+    playSound('pop');
+    setTimeout(()=>el.remove(),2000);
+  }
+}
+
+// d) Idle 30s
+$('closeIdle').addEventListener('click',()=>{
+  idleOvl.classList.add('hidden');
+  resetIdle();
+});
+
+/* ─────────────────────────────────────────
+   FINAL QUESTION BUTTONS
+───────────────────────────────────────── */
+finalBtns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    playSound('pop');
+    finalReply.textContent = FINAL_RESP[btn.dataset.r];
+    finalReply.classList.remove('hidden');
+    finalBtns.forEach(b=>{ b.disabled=true; b.style.opacity='.45'; });
+    launchConfetti();
+  });
+});
+
+/* ─────────────────────────────────────────
+   NAVIGATION
+───────────────────────────────────────── */
+startBtn.addEventListener('click',()=>{
+  playSound('click');
+  curQ=0;
+  showScreen(screenQuiz);
+  renderQ(curQ);
+  resetIdle();
+});
+
+restartBtn.addEventListener('click',()=>{
+  playSound('click');
+  curQ=0;
+  finalReply.classList.add('hidden');
+  finalBtns.forEach(b=>{ b.disabled=false; b.style.opacity='1'; });
+  showScreen(screenQuiz);
+  renderQ(curQ);
+});
+
+/* ─────────────────────────────────────────
+   SOUND TOGGLE
+───────────────────────────────────────── */
+soundBtn.addEventListener('click',()=>{
+  soundOn=!soundOn;
+  soundBtn.textContent = soundOn ? '🔊' : '🔇';
+});
+
+/* ─────────────────────────────────────────
+   MISC LISTENERS
+───────────────────────────────────────── */
+document.addEventListener('touchstart',resetIdle,{passive:true});
+document.addEventListener('mousemove',resetIdle);
+window.addEventListener('resize',resizeConf);
+
+/* ─────────────────────────────────────────
+   INIT
+───────────────────────────────────────── */
+spawnParticles();
+resizeConf();
+resetIdle();
+
+</script>
+</body>
+</html>
